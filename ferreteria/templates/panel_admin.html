@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Panel de Gestión del Catálogo</h2>
+        <a href="{% url 'producto_crear_web' %}" class="btn btn-primary">+ Nuevo Producto</a>
+        <div>
+            <!-- Botones de acceso exclusivo para la administración -->
+            <a href="{% url 'reporte_agrupacion' %}" class="btn btn-outline-primary btn-sm">📊 Reporte por Categoría</a>
+            <a href="{% url 'reporte_umbral' %}" class="btn btn-outline-warning btn-sm">⚠️ Stock Crítico</a>
+            <a href="{% url 'lista_consultas' %}" class="btn btn-outline-info btn-sm">✉️ Ver Consultas de Clientes</a>
+        </div>
+    </div>
+
+    <table class="table table-striped table-bordered align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Categoría</th>
+                <th class="text-center">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for producto in productos %}
+            <tr>
+                <td>{{ producto.id }}</td>
+                <td>{{ producto.nombre }}</td>
+                <td>${{ producto.precio }}</td>
+                <td>{{ producto.stock }}</td>
+                <td>{{ producto.categoria }}</td>
+                <td class="text-center">
+                    <a href="{% url 'producto_editar_web' producto.id %}" class="btn btn-sm btn-warning">Editar</a>
+                    <a href="{% url 'producto_eliminar_web' producto.id %}" class="btn btn-sm btn-danger">Eliminar</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" class="text-center text-muted">No hay productos registrados.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
